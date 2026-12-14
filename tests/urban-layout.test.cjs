@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 const test=require('node:test'),assert=require('node:assert/strict');
 const files=n=>Array.from({length:n},(_,i)=>({path:`Domain${Math.floor(i/8)}/File${i}.cs`}));
 test('incremental urban layout preserves every existing address and survives serialization',async()=>{

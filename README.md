@@ -1,63 +1,108 @@
-# Vexflow IDE · versão inicial 0.1
+<p align="center">
+  <img src="extension/assets/mark.svg" width="64" alt="">
+</p>
+<h1 align="center">Vexflow IDE</h1>
+<p align="center">
+  Uma IDE para Windows que transforma projetos C# em cidades 3D.<br>
+  Clique em um prédio para editar o arquivo. Execute o projeto para seguir as chamadas pelas ruas.
+</p>
+<p align="center">
+  Criada por <a href="https://github.com/VictorPereiraVx"><strong>Victor Pereira</strong></a> ·
+  <a href="#teste-com-o-gatolive">Demonstração</a> ·
+  <a href="#instalação">Instalação</a> ·
+  <a href="docs/GUIA.md">Guia completo</a>
+</p>
 
-Aplicativo Windows para editar C#, explorar a estrutura do projeto como uma cidade e acompanhar chamadas reais de métodos. O motor do Outrider não é usado. A interface de edição usa Code OSS, distribuído por VSCodium, com identidade visual própria e o host real de extensões do VS Code/Open VSX.
+[![Cidade 3D da Vexflow com o explorador à esquerda e edifícios de diferentes alturas agrupados por pasta](docs/cidade.png)](docs/cidade.png)
 
-## Usar
+## Explore o projeto
 
-Abra **Vexflow IDE.exe** na área de trabalho. A IDE inicia com o explorador de arquivos à esquerda e a cidade 3D na área principal, sem arquivo aberto automaticamente. O primeiro início oferece a demonstração **GatoLive**. A interface vem sem chat, Copilot ou barra lateral de ícones; menus, console e histórico ficam ocultos até você precisar deles.
+Cada pasta forma um bairro e cada arquivo ocupa um lote. Você escolhe o que define a altura dos prédios. Experimente trocar a contagem de linhas pela de métodos e veja quais arquivos ganham destaque. Ao criar arquivos, a cidade cresce e preserva o endereço dos prédios existentes.
 
-O perfil próprio da Vexflow abre os projetos diretamente, com mapeamento e execução disponíveis. O modo restrito está desativado nesta instalação.
+<details>
+<summary><strong>Ver o mapa 2D e as dependências</strong></summary>
 
-- Clique no nome do projeto, no canto superior esquerdo, para abrir uma pasta, `.csproj`, `.sln` ou `.slnx`. Para referências entre projetos, abra a pasta da solução completa.
-- Fontes C# de subpastas são incluídas recursivamente, inclusive `.CS` em maiúsculas e arquivos homônimos. Renomear/remover pastas atualiza a cidade. Falhas de leitura e referências externas à raiz geram aviso com detalhes; caches de build continuam ignorados. [Regras de descoberta](CSHARP-COMPATIBILITY.md).
-- Cada prédio representa um arquivo e pastas formam bairros. Clique nele para abrir o arquivo **abaixo da cidade**, com o editor real, sugestões e extensões. Os prédios crescem e diminuem conforme as métricas do código, inclusive durante a edição ainda não salva. **Salvar** grava o arquivo; **×** fecha a edição e devolve toda a tela à cidade. Buffers não salvos são preservados ao iniciar a IDE.
-- Além de C#, o mapa inclui projetos/soluções, JSON/XML/configurações, XAML, Razor/CSHTML, recursos, imagens, fontes e bibliotecas locais. O tipo e o tamanho aparecem na inspeção; binários abrem no visualizador do editor. Prévias de texto têm limite, sem carregar recursos binários como código. [Formatos e limites](CSHARP-COMPATIBILITY.md#inventário-de-arquivos-net).
-- O rótulo do prédio indica seu papel: entrada, interface, serviço, controller, modelo, infraestrutura e outros. Após abrir um arquivo, **Estrutura** mostra as evidências, o grau de confiança, tipos, membros e referências navegáveis. O painel fica oculto inicialmente; **Esc** o fecha. Um mesmo arquivo pode ter vários papéis, e nomes sugestivos sozinhos não comprovam sua função.
-- Formulários/Designer/recursos, XAML/code-behind e partes do mesmo tipo `partial` formam conjuntos identificados nos mapas 2D e 3D. Cada arquivo mantém seu prédio e sua seleção; as pastas originais continuam delimitando os bairros. Papéis, relações e conjuntos são reavaliados durante a edição C# sem exigir salvamento.
-- Novos arquivos expandem o terreno. Famílias por papel semântico, além de seis variações gerais, mudam silhueta, fachada, terraços e cobertura. As posições ficam salvas por projeto: adições ocupam lotes livres sem deslocar os arquivos existentes. A câmera acompanha o crescimento enquanto está no enquadramento geral; após mover a câmera, **Home** volta a enquadrar.
-- Prédios, ruas e parques recebem texturas fotográficas PBR de tijolo, reboco, concreto, asfalto, calçamento, grama, telha, metal e solo. Pessoas, carros, caminhões, árvores, arbustos e mobiliário usam modelos 3D importados e materiais próprios. Tudo vem na instalação e funciona offline; a geração dos bairros, ruas, lotes e prédios continua procedural. Fontes e licenças: [ASSET-SOURCES.md](ASSET-SOURCES.md).
-- Na cidade, arraste para orbitar, use o botão direito para mover e a roda para aproximar. WASD/setas movem a câmera. O seletor inferior troca entre linhas de código, métodos/atributos e complexidade; **☾** alterna dia/noite e **⊞** mostra a vista de cima. Fórmulas, referências e limites estão em [CITY-METRICS.md](CITY-METRICS.md).
-- Arraste para mover e use a roda do mouse para ampliar. O zoom revela o código real, colorido, dentro das páginas de cada arquivo. Um clique duplo enquadra o arquivo; **Home** enquadra todo o projeto. Os botões **＋ / −** ficam no canto inferior direito.
-- No canto superior direito, **▶** ou **F5** salva, prepara uma cópia isolada, compila e executa C#. **■** ou **Shift+F5** interrompe. As abas discretas **Mapa** e **3D** mantêm as visualizações separadas, cada uma com seu próprio enquadramento. Na aba Mapa, pastas maiores contêm subpastas e arquivos; regiões menores dentro dos arquivos representam métodos. A cidade 3D usa edifícios para os arquivos.
-- Na cidade, chamadas reais entre arquivos geram pedestres percorrendo as ruas. Novas instâncias recebem identidades e moradores; chamadas HTTP assíncronas compatíveis geram veículos com rodas animadas entre o prédio chamador e o serviço externo. Não há tráfego fictício quando o programa está parado. Na aba Mapa, o fluxo aparece como caminhos entre regiões do código. Exceções deixam o arquivo e o caminho observado em vermelho; clique no aviso discreto para ver a mensagem e abrir cada trecho do caminho.
-- Erros de sintaxe/compilação acendem os prédios em vermelho e avisos em âmbar. O contador discreto abre os problemas com mensagem, trecho e acesso à linha/coluna. Exceções com símbolos de depuração preservam a localização no arquivo original. Fogo/fumaça são limitados aos prédios próximos.
-- **Aproximar**, junto ao editor, enquadra o arquivo. Ao chegar perto do prédio, surge uma prévia de 22 linhas; clicar nela abre a linha correspondente.
-- O botão **Pastas** mostra ou esconde o explorador esquerdo. O botão **Console** abre ou fecha o console; **Ctrl+`** funciona tanto no mapa como no editor. Fechar por **×** preserva o programa em execução, a saída e o histórico.
-- Chamadas com cargas abaixo de 4 KiB/16 itens aparecem como pessoas; a partir desses limites usam carros, e a partir de 256 KiB/256 itens usam caminhões. Criações de instâncias mantêm seus moradores. Passe o mouse sobre o transporte para ver a medida e sua origem. Chamadas HTTP usam veículos; o resultado já materializado também pode determinar seu porte. As medidas não representam bytes transmitidos na rede. [Regras e limites](PAYLOAD-METRICS.md).
-- O menu **⋯** oferece **Execução e console**, histórico, reprodução, entrada do programa, exportação JSON, pastas, configurações e extensões. Esses detalhes não ocupam a tela principal. Marcadores registram criações observadas e não representam o estado do coletor de lixo.
-- Ao executar por **▶ / F5**, o console abre automaticamente **embaixo da cidade**. Digite e pressione Enter ou **↵**. Cada linha recebida por `Console.ReadLine()` gera movimento, inclusive em programas de um único arquivo; mensagens de `Console.Write` aparecem imediatamente. **Histórico** abre os detalhes no próprio console, e **×** o recolhe. Uma execução iniciada por um CMD externo não é capturada automaticamente.
-- Na demonstração **GatoLive**, abra **⋯ → Execução e console** e use **Criar gato**, **Miar**, **Gerar erro** e **Sair**. Os botões enviam entrada ao programa C# real. As duas demonstrações também estão no menu **⋯**.
-- Use **⋯ → Extensões · Open VSX** para instalar pacotes públicos ou **Instalar do VSIX…** para arquivos compatíveis com VS Code. Extensões que dependem de serviços proprietários da Microsoft podem impor restrições próprias.
+Na aba **Mapa**, aproxime a câmera para passar das pastas aos métodos. Selecione um arquivo e abra **Estrutura** para descobrir quem o utiliza e quais arquivos fazem parte do mesmo conjunto.
 
-## Escopo real desta versão
+[![Mapa 2D com arquivos XAML e o código associado no painel Estrutura](docs/mapa.png)](docs/mapa.png)
 
-O rastreamento observa entrada, saída e exceções propagadas pelos métodos, construtores, funções locais e acessores instrumentados. Suporta métodos `async` e execução entre projetos na mesma pasta. Criações explícitas e tipadas pelo contexto de classes conhecidas são rastreadas quando Roslyn consegue identificar o tipo. A cidade atualiza enquanto você digita C# com o programa parado, além de acompanhar arquivos criados/removidos. Durante uma execução, o mapa mantém o código compilado no início para que o histórico continue correto. Mudanças de código passam a rodar na próxima execução; não há Hot Reload nesta versão. A duração da caminhada é visual e não mede o tempo da chamada. A integração com serviços externos cobre chamadas Task de HttpClient/HttpMessageInvoker resolvidas semanticamente, sem introspecção de servidores externos.
+</details>
 
-Não é um depurador completo por instrução. Iteradores `yield`, lambdas, inicializadores executados antes do corpo do construtor, bibliotecas externas e código gerado não têm cobertura completa. O histórico representa os eventos observados, não toda instrução de CPU. O painel Estrutura liga símbolos resolvidos entre os fontes, respeitando projetos e referências explícitas; dependências externas não resolvidas podem deixar relações ausentes. Classificações por convenção aparecem como indícios. O fluxo de métodos observado é real. Passeios com anel azul são ambiente decorativo, identificados como sem evento; só existem durante execução instrumentada e não entram no histórico. O arquivo completo do histórico permanece na pasta da execução; a visualização guarda até 50 mil eventos.
+<details>
+<summary><strong>Ver como abrir uma linha no editor</strong></summary>
 
-Requer o **SDK .NET 10** instalado para o motor e um SDK/runtime compatível com o projeto aberto. Os testes finais deste computador usam o SDK 10.0.402. A matriz de compatibilidade e os limites estão em [CSHARP-COMPATIBILITY.md](CSHARP-COMPATIBILITY.md). Se a instrumentação impedir a compilação, a IDE tenta executar a cópia original e identifica explicitamente que o mapa ficou sem rastreamento. Instrumentação pode afetar desempenho e temporização: use esse modo para desenvolvimento, não como medição de desempenho em produção.
+Na aba **Cidade 3D**, clique em um prédio. O editor aparece abaixo do mapa. Use **Aproximar** e a roda do mouse para revelar a prévia. Clique em uma linha para ir direto a ela.
 
-A instalação deste computador está em **D:\VexflowIDE**, para poupar espaço no C. As cópias de execução ficam em `D:\VexflowIDE\runs`; projetos originais não recebem alterações de instrumentação. O aplicativo usa `D:\VexflowIDE\profile` e `D:\VexflowIDE\extensions`, separados dos seus perfis do VS Code. O executável da área de trabalho consulta `%LOCALAPPDATA%\Vexflow\install-root.txt` e recupera instalações movidas em locais conhecidos. Argumentos de perfil são normalizados para evitar o erro de caminho em forma de lista na inicialização. Compilação/restauração pode baixar dependências do NuGet como o próprio projeto solicita.
+[![Prévia de Boot.cs sobre o prédio e a linha selecionada no editor abaixo do console](docs/editor.png)](docs/editor.png)
 
-## Desenvolvimento e build
+</details>
 
-Código fonte da extensão em `extension/extension.cjs`; mapa de páginas em `src/surface.js` e `src/map-layout.js`, cidade procedural em `src/procedural-city.js`, `src/city-layout.js` e `src/building-shapes.js`; texturas em `src/city-textures.js`; métricas, indexador e instrumentador Roslyn em `engine/`. `npm test` verifica o motor e o layout; `node scripts/qa-city.cjs` valida edição, execução entre arquivos e HTTP. `node scripts/qa-growth-input.cjs` valida expansão até 43 arquivos, seis famílias, console inferior e movimento após entradas repetidas em um único arquivo. `node scripts/qa-textures.cjs` valida as 18 superfícies, reuso dos mapas e veículos de HTTP real. `node scripts/qa-fallback.cjs` verifica o aviso de execução sem rastreamento e a retomada do modo instrumentado. `node scripts/qa-launcher.cjs` verifica o executável real da área de trabalho. `node scripts/qa-explorer-console.cjs` verifica navegação e os controles do console. `node scripts/qa-traffic-assets.cjs` valida os modelos importados, texturas fotográficas, crescimento e os transportes escolhidos por cargas reais. Esses testes usam projetos descartáveis no D.
+## Teste com o GatoLive
 
-O instalador publica motores em `D:\VexflowIDE\engines\<hash>`, permitindo atualizar sem substituir DLLs usadas por uma execução existente. Reinicie a IDE depois que seu programa terminar para carregar a interface atualizada. Os rastreamentos continuam em `D:\VexflowIDE\runs`.
+Abra **⋯ → Demonstração · GatoLive** e pressione <kbd>F5</kbd>. Digite os comandos no console, um por vez. Clique em cada pergunta para conferir o resultado e abrir o código correspondente.
 
-`node --test tests/semantics.test.cjs tests/extension-discovery.test.cjs` verifica classificação, vínculos entre projetos, agrupamentos e atualização de rascunhos. `node scripts/qa-structure.cjs` verifica seleção dos conjuntos, navegação por referências, teclado, edição e rastreamento no desktop instalado. `node scripts/qa-semantic-project.cjs <pasta>` confere a análise e os hashes de um projeto existente sem executar seu programa.
+<details>
+<summary><kbd>novo</kbd> &nbsp; De onde vem o primeiro gato?</summary>
 
-### Compilar a partir do repositório
+[`Cidade.cs`](demo/GatoLive/Cidade.cs) pede um gato à [fábrica](demo/GatoLive/FabricaDeGatos.cs). Quando a fábrica executa `new Gato(numero)`, um morador aparece junto ao prédio de `Gato.cs`.
 
-Use o Windows x64 com Node.js 24, SDK .NET 10 e o compilador .NET Framework 4.x. Os scripts de instalação e os testes de desktop usam a unidade D. O repositório inclui os modelos, as texturas, as licenças, o ícone e dois projetos de demonstração. O aplicativo-base, as extensões de terceiros e os perfis ficam fora do Git.
+</details>
 
-1. Execute `npm ci` e `npm run build:webview` na raiz do repositório.
-2. Publique o motor com `dotnet publish engine/Vexflow.Engine.csproj -c Release -o engine-publish`.
-3. Em uma instalação nova, extraia o [VSCodium para Windows x64 da versão usada no projeto](https://github.com/VSCodium/vscodium/releases/download/1.135.06055/VSCodium-win32-x64-1.135.06055.zip) em `app/`. Confirme que existe `app/VSCodium.exe` e rode `node scripts/brand.cjs`. Copie a pasta resultante para `D:\VexflowIDE\app`. Se `app/` já aponta para a instalação via junção, dispense a cópia.
-4. Rode `.\scripts\install.ps1` pelo PowerShell para instalar o motor, a extensão, os exemplos e o inicializador. O script atualiza as preferências da Vexflow e cria o executável na área de trabalho.
-5. Para sugestões de C# e a tradução, use o menu de extensões Open VSX. O script opcional `node scripts/install-extensions.cjs` usa o pacote [muhammad-sammy.csharp](https://open-vsx.org/extension/muhammad-sammy/csharp) salvo como `csharp.vsix` na raiz.
-6. Valide com `npm test`. Com a IDE instalada, `node scripts/qa-evolution.cjs` testa o editor e o zoom. `node scripts/qa-urban-performance.cjs` mede a expansão e a persistência dos endereços.
+<details>
+<summary><kbd>miar</kbd> &nbsp; O que acontece se você criar dois gatos?</summary>
 
-Licenças e avisos do Code OSS/VSCodium, Electron, Chromium, Three.js, Roslyn e das extensões instaladas são preservados na distribuição. Consulte `THIRD-PARTY.md`. A distribuição-base é VSCodium 1.135.06055; o aplicativo Vexflow está na versão 0.1.0.
+Se já criou um gato, digite `novo` mais uma vez e depois `miar`. O [laço em Cidade.cs](demo/GatoLive/Cidade.cs) chama [MiarAsync](demo/GatoLive/Gato.cs) para cada gato. Abra o histórico para ver as duas chamadas e os identificadores de cada instância.
 
-Consulte o [inventário de modelos e materiais](ASSETS.md) e o [plano de implementação com as medições e os testes](PLANO_IMPLEMENTACAO.md).
+</details>
+
+<details>
+<summary><kbd>erro</kbd> &nbsp; Qual prédio fica vermelho?</summary>
+
+Com pelo menos um gato, o caminho passa por [Cidade](demo/GatoLive/Cidade.cs), [Gato](demo/GatoLive/Gato.cs) e [Veterinario](demo/GatoLive/Veterinario.cs). A consulta sem agendamento dispara uma exceção proposital. Abra **Histórico → Origem** para chegar à linha do erro.
+
+Reinicie a demonstração e digite `erro` antes de criar um gato. Desta vez, a exceção ocorre em `Cidade.cs` e a chamada nem chega ao veterinário.
+
+</details>
+
+Digite `sair` para encerrar. O [programa da demonstração](demo/GatoLive/Program.cs) trata as exceções e continua aceitando comandos.
+
+## Como ler o tráfego
+
+| Na cidade | No programa |
+| --- | --- |
+| Pedestre | Criação de instância ou chamada com carga pequena ou desconhecida |
+| Carro | A partir de 4 KiB ou 16 itens. Chamadas HTTP compatíveis usam pelo menos um carro |
+| Caminhão | A partir de 256 KiB ou 256 itens |
+| Anel azul | Passeio decorativo durante a execução, sem evento no histórico |
+| Luz âmbar ou vermelha | Aviso ou erro. O painel de problemas abre a localização disponível |
+
+A Vexflow mede buffers e coleções que consegue observar. [Como a carga é calculada](PAYLOAD-METRICS.md) · [Como os prédios crescem](CITY-METRICS.md)
+
+## Instalação
+
+Para compilar a IDE a partir do código-fonte, use **Windows x64**, **Node.js 24**, **SDK .NET 10** e o compilador do **.NET Framework 4.x**. O instalador atual usa a unidade `D:`.
+
+```powershell
+git clone https://github.com/VictorPereiraVx/VexflowIDE.git
+cd VexflowIDE
+npm ci
+npm run build:webview
+dotnet publish engine/Vexflow.Engine.csproj -c Release -o engine-publish
+```
+
+**[Conclua a instalação do VSCodium e do inicializador no Windows](docs/GUIA.md#compilar-a-partir-do-repositório)**. A IDE usa Code OSS e aceita extensões compatíveis do Open VSX. Os modelos e as texturas da cidade já vêm no repositório.
+
+O perfil da Vexflow desativa o modo restrito. Abra projetos de confiança. O motor compila uma cópia do código e o programa executado mantém as permissões do seu usuário.
+
+<details>
+<summary><strong>Quais projetos C# foram testados?</strong></summary>
+
+Os testes incluem Console, bibliotecas chamadas por aplicativos, ASP.NET, WinForms, WPF, Blazor com renderização no servidor e MAUI para Windows. O rastreamento acompanha métodos instrumentados. Quando a instrumentação impede a compilação, a IDE tenta executar a cópia original e indica que o mapa ficará estático.
+
+[Compatibilidade e limites](CSHARP-COMPATIBILITY.md) · [Testes e medições](PLANO_IMPLEMENTACAO.md)
+
+</details>
+
+**Vexflow IDE © 2026 [Victor Pereira · @VictorPereiraVx](https://github.com/VictorPereiraVx)**
+
+[Autoria](AUTHORS.md) · [Componentes de terceiros](THIRD-PARTY.md) · [Modelos, texturas e licenças](ASSETS.md)

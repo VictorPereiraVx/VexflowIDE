@@ -1,4 +1,5 @@
-﻿$ErrorActionPreference = 'Stop'
+﻿# Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
+$ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = New-Object Text.UTF8Encoding($false)
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $assembly = [Reflection.Assembly]::LoadFile((Join-Path $projectRoot 'Vexflow IDE.exe'))

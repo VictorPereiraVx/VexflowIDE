@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {EventEmitter}=require('node:events'),{PassThrough}=require('node:stream');
 const extension=fs.readFileSync(path.join(__dirname,'../extension/extension.cjs'),'utf8');

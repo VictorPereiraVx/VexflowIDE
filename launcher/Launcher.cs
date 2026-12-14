@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -7,6 +8,8 @@ using System.Text;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
+[assembly: AssemblyCompany("Victor Pereira (@VictorPereiraVx)")]
+[assembly: AssemblyCopyright("Copyright (c) 2026 Victor Pereira (@VictorPereiraVx)")]
 [assembly: AssemblyTitle("Vexflow IDE")]
 [assembly: AssemblyDescription("Inicializador desktop da Vexflow IDE")]
 [assembly: AssemblyProduct("Vexflow IDE")]

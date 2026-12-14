@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 export const SPEEDS=Object.freeze({person:3.2,car:7,truck:5.5,ambient:1.4});
 export function travelDuration(length,type){return Math.max(1200,Math.max(0,length)/SPEEDS[type]*1000);}
 export function routePosition(route,distance){

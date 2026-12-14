@@ -1,3 +1,4 @@
+# Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 from PIL import Image, ImageDraw
 from pathlib import Path
 base = Path(__file__).resolve().parents[1]

@@ -1,4 +1,6 @@
 {
+  "author": { "name": "Victor Pereira", "url": "https://github.com/VictorPereiraVx" },
+  "repository": { "type": "git", "url": "git+https://github.com/VictorPereiraVx/VexflowIDE.git" },
   "name": "vexflow-ide-build",
   "version": "0.1.0",
   "private": true,

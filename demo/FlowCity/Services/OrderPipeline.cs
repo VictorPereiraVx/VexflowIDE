@@ -51,3 +51,4 @@ public class OrderPipeline
         Console.WriteLine($"  ✓ Recibo: {order.Customer} · R$ {total:F2}");
     }
 }
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE

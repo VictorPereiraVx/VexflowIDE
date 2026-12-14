@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 using Microsoft.CodeAnalysis;
 namespace Vexflow.Engine;
 public sealed record SourceDiagnostic(string File,int Line,int Column,string Severity,string Code,string Message,string Source);

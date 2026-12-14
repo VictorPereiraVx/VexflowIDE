@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 // Injected only into the isolated execution copy. No external package is needed.
 namespace Vexflow.Instrumentation
 {

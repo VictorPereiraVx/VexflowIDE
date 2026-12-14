@@ -26,3 +26,4 @@ public class Cidade
         else Console.WriteLine("Comandos: novo / miar / erro / sair");
     }
 }
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE

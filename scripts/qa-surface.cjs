@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 const {_electron:electron}=require('@playwright/test');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const source=path.resolve(__dirname,'..'),install='D:\\VexflowIDE',profile=path.join(install,'qa-surface'),fixture=path.join(install,'qa-surface-project',String(Date.now()),'GatoLive');

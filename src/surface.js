@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 import {createProblems} from './diagnostics.js';
 import {createStructureInspector} from './structure-inspector.js';
 import {layoutFiles,sourcePoint,sourceRegions,PAGE,PAD,HEADER,LINE,FONT} from './map-layout.js';

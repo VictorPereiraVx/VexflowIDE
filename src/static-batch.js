@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 import * as THREE from 'three';
 // Reuse original geometry/materials. Instance buffers belong to this batch;
 // textures and GLB templates keep their own independent lifetime.

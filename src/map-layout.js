@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 import {groupCompanions} from './complex-layout.js';
 // Natural source pages packed in stable shelves. Files are the primary units.
 import {previewLines} from './file-presentation.js';

@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 import * as THREE from 'three';
 export function codeCard(file,startLine=1){
  const lines=(file.source||'').replaceAll('\r','').split('\n'),start=Math.max(0,Math.min(lines.length-1,startLine-1)),shown=lines.slice(start,start+22);

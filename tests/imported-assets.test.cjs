@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),esbuild=require('esbuild');
 const code=esbuild.buildSync({stdin:{contents:"export {createImportedAssets} from './src/imported-assets.js'; export {Vector3} from 'three';",resolveDir:path.resolve(__dirname,'..')},bundle:true,write:false,format:'cjs',platform:'node'}).outputFiles[0].text;
 const loaded={exports:{}};new Function('exports','module',code)(loaded.exports,loaded);

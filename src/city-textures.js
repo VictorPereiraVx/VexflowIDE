@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 import * as THREE from 'three';
 
 // Entirely local, repeatable surface recipes. R = relief, G = roughness in the

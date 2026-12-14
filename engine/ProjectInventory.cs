@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 namespace Vexflow.Engine;
 
 public sealed record DiscoveryIssue(string Path,string Code,string Message);

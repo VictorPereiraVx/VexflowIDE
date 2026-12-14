@@ -12,3 +12,4 @@ public class OrderValidator
         Console.WriteLine($"  ✓ Pedido #{order.Id} validado");
     }
 }
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE

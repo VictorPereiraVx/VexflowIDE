@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 const test=require('node:test'),assert=require('node:assert/strict'),cp=require('node:child_process'),fs=require('node:fs'),path=require('node:path');
 const engine=path.resolve(__dirname,'../engine-publish/Vexflow.Engine.dll');
 test('draft diagnostics keep severity, coordinates and clear without modifying source',()=>{

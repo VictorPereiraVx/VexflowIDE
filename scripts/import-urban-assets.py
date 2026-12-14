@@ -1,3 +1,4 @@
+# Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 """Prepare selected official CC0 downloads. Runtime uses only the local manifest."""
 from pathlib import Path, PurePosixPath
 import json, struct, zipfile, hashlib, shutil

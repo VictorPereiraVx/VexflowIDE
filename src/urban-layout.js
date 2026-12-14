@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 import {BLOCK,cityLayout,streetPath,vehiclePath} from './city-layout.js';
 
 // A smooth, bounded warp shared by streets and their travelers. The Jacobian

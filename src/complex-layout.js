@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 // Group only siblings: project folder boundaries remain authoritative.
 export function groupCompanions(children,getFile,complexes,makeGroup){
  const groups=new Map(),result=[];

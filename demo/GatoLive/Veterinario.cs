@@ -8,3 +8,4 @@ public class Veterinario
         throw new InvalidOperationException($"Gato #{numero}: a consulta não foi agendada.");
     }
 }
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE

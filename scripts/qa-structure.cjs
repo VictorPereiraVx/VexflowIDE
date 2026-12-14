@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 const {_electron:electron}=require('@playwright/test');const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const source=path.resolve(__dirname,'..'),install='D:\\VexflowIDE',profile=path.join(install,'qa-structure-'+Date.now()),fixture=path.join(profile,'Estrutura Viva');
 fs.mkdirSync(path.join(profile,'User'),{recursive:true});const settings=JSON.parse(fs.readFileSync(path.join(install,'profile/User/settings.json'),'utf8').replace(/^\ufeff/,''));fs.writeFileSync(path.join(profile,'User/settings.json'),JSON.stringify({...settings,'window.restoreWindows':'none','editor.autoClosingBrackets':'never','editor.autoClosingQuotes':'never','editor.autoIndent':'none','editor.formatOnPaste':false}));

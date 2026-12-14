@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 export function normalizeDiagnostics(items,files){
  const paths=new Map(files.map(f=>[f.path.replaceAll('\\','/').toLowerCase(),f.path])),seen=new Set(),result=[];
  for(const item of items||[]){const file=paths.get(String(item.file||'').replaceAll('\\','/').toLowerCase());if(!file)continue;const d={...item,file,line:Math.max(1,Number(item.line)||1),column:Math.max(1,Number(item.column)||1),severity:item.severity==='warning'?'warning':'error'};const key=[file,d.line,d.column,d.severity,d.code,d.message].join('|');if(!seen.has(key)){seen.add(key);result.push(d);}}

@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 export const TRAFFIC_LIMITS={carBytes:4*1024,truckBytes:256*1024,carItems:16,truckItems:256};
 function quantity(value){return typeof value==='number'&&Number.isFinite(value)&&value>=0?value:null;}
 export function classifyTraffic(event){

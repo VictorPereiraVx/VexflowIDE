@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 export function formatBytes(bytes=0){return bytes<1024?bytes+' B':bytes<1024*1024?(bytes/1024).toLocaleString('pt-BR',{maximumFractionDigits:1})+' KiB':(bytes/1024/1024).toLocaleString('pt-BR',{maximumFractionDigits:1})+' MiB';}
 export function fileSummary(file){
  const lines=[file.displayType||'Código C#'];

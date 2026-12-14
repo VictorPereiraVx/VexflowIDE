@@ -1,4 +1,6 @@
 {
+  "author": { "name": "Victor Pereira", "url": "https://github.com/VictorPereiraVx" },
+  "repository": { "type": "git", "url": "git+https://github.com/VictorPereiraVx/VexflowIDE.git" },
   "name": "vexflow-core", "displayName": "Vexflow · Cidade do código", "publisher": "vexflow", "version": "0.1.0",
   "description": "C# source city, live method execution, exception paths and timeline inside Vexflow IDE.",
   "engines": { "vscode": "^1.100.0" }, "categories": ["Other", "Debuggers", "Programming Languages"],

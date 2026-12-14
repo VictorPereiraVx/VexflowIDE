@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'../extension/webview/assets'),manifest=JSON.parse(fs.readFileSync(path.join(root,'imported/manifest.json'),'utf8'));
 test('all shipped assets match hashes and GLBs contain their own buffers and images',()=>{

@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 const fs=require('fs'),path=require('path'),cp=require('child_process');
 const root='D:/VexflowIDE/qa-maui-final',engine=path.resolve(__dirname,'../engine-publish/Vexflow.Engine.dll'),events=[];let pending='',error='',timedOut=false;
 const p=cp.spawn('dotnet',[engine,'run',root],{windowsHide:true,env:{...process.env,VEXFLOW_STORAGE_PATH:'D:/VexflowIDE',NUGET_PACKAGES:'D:/VexflowIDE/nuget-qa',DOTNET_CLI_TELEMETRY_OPTOUT:'1'}});

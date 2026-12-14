@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 export function createStructureInspector(root,open,trigger){
  let currentMap,currentPath,visible=false;
  const confidence={high:'Confirmado',medium:'Provável',low:'Indício'};

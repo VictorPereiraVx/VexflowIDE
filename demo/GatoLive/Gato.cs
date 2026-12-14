@@ -19,3 +19,4 @@ public class Gato
         veterinario.Examinar(Numero);
     }
 }
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE

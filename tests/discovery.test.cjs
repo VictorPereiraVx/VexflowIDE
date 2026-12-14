@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto'),esbuild=require('esbuild');
 const engine=path.resolve(__dirname,'../engine-publish/Vexflow.Engine.dll');
 const bundle=esbuild.buildSync({stdin:{contents:"export {cityLayout} from './src/city-layout.js'; export {layoutFiles} from './src/map-layout.js';",resolveDir:path.resolve(__dirname,'..')},bundle:true,write:false,format:'cjs',platform:'node'}).outputFiles[0].text;

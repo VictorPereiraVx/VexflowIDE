@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
 const install=fs.readFileSync(path.join(process.env.LOCALAPPDATA,'Vexflow/install-root.txt'),'utf8').trim();
 const exe=path.join(install,'app/Vexflow.exe'),cli=path.join(install,'app/resources/app/out/cli.js');

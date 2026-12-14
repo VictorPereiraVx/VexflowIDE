@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),cp=require('node:child_process'),assert=require('node:assert/strict');
 const project=process.argv[2];assert.ok(project,'Informe a pasta do projeto para mapear, sem executar');
 const settings=JSON.parse(fs.readFileSync('D:/VexflowIDE/profile/User/settings.json','utf8').replace(/^\ufeff/,'')),engine=settings['vexflow.enginePath'];

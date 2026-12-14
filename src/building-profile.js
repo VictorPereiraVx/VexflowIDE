@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 // Bounded, source-derived architectural details. No random state or execution required.
 const value=n=>Number.isFinite(Number(n))?Math.max(0,Number(n)):0;
 export const ROLE_FAMILIES={entry:'civico',controller:'portico',service:'escritorio',model:'residencial',repository:'armazem',interface:'pavilhao',ui:'galeria',configuration:'controle',build:'estacao',resource:'deposito',infrastructure:'industrial',documentation:'biblioteca'};

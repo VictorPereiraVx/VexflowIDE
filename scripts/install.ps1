@@ -1,3 +1,4 @@
+# Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $installRoot = 'D:\VexflowIDE'
@@ -70,6 +71,8 @@ $cleanSettings | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $settingsPat
 $desktopDir = [Environment]::GetFolderPath('Desktop')
 Copy-Item -LiteralPath (Join-Path $projectRoot 'Vexflow IDE.exe') -Destination (Join-Path $desktopDir 'Vexflow IDE.exe') -Force
 Copy-Item -LiteralPath (Join-Path $projectRoot 'Vexflow IDE.exe') -Destination (Join-Path $installRoot 'Vexflow IDE.exe') -Force
+Copy-Item -LiteralPath (Join-Path $projectRoot 'AUTHORS.md') -Destination $installRoot -Force
+Copy-Item -LiteralPath (Join-Path $projectRoot 'docs') -Destination $installRoot -Recurse -Force
 Copy-Item -LiteralPath (Join-Path $projectRoot 'README.md') -Destination $installRoot -Force
 Copy-Item -LiteralPath (Join-Path $projectRoot 'CITY-METRICS.md') -Destination $installRoot -Force
 Copy-Item -LiteralPath (Join-Path $projectRoot 'ASSET-SOURCES.md') -Destination $installRoot -Force

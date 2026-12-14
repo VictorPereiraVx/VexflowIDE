@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

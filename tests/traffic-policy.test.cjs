@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 const test=require('node:test'),assert=require('node:assert/strict'),esbuild=require('esbuild'),path=require('node:path');
 const code=esbuild.buildSync({entryPoints:[path.resolve(__dirname,'../src/traffic-policy.js')],bundle:true,write:false,format:'cjs',platform:'node'}).outputFiles[0].text;
 const loaded={exports:{}};new Function('exports','module',code)(loaded.exports,loaded);const {classifyTraffic}=loaded.exports;

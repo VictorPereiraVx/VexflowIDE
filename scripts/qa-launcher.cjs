@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 const fs = require('node:fs'), path = require('node:path'), net = require('node:net');
 const { spawn, spawnSync } = require('node:child_process');
 const assert = require('node:assert/strict');
@@ -32,8 +33,9 @@ async function run() {
   await new Promise((resolve, reject) => { launched.once('error', reject); launched.once('exit', code => code === 0 ? resolve() : reject(new Error('Launcher exit ' + code))); });
   let browser, page, surface;
   try {
-    for (let i = 0; i < 60; i++) {
-      try { browser = await chromium.connectOverCDP('http://127.0.0.1:' + port, { timeout: 1000 }); break; } catch { await delay(500); }
+    const connectionDeadline = Date.now() + 150000;
+    while (Date.now() < connectionDeadline) {
+      try { browser = await chromium.connectOverCDP('http://127.0.0.1:' + port, { timeout: 10000 }); break; } catch { await delay(500); }
     }
     assert.ok(browser, 'Desktop launcher must open a real Electron app');
     // Cold starts can spend over a minute activating the C# extension.
@@ -54,7 +56,14 @@ async function run() {
     const state = await surface.evaluate(() => window.vexflowState());
     assert.equal(state.running, false, 'Launcher test must never execute a C# application');
     assert.ok(state.city.buildings.some(b=>b.path==='Program.cs')); assert.ok(state.city.buildings.some(b=>b.path==='LauncherTest.csproj'));
-    const report = { passed: true, pathChecks: paths.checks, desktop, resolved,
+    await page.bringToFront();
+    await surface.locator('#menuToggle').click();
+    await surface.locator('#menu .creator-credit').waitFor({ state: 'visible' });
+    const credit = await surface.locator('#menu .creator-credit').innerText();
+    assert.match(credit,/Victor Pereira/);
+    assert.match(credit,/@VictorPereiraVx/);
+    await surface.locator('#menuToggle').click();
+    const report = { passed: true, credit, pathChecks: paths.checks, desktop, resolved,
       realDesktopLaunch: true, privateProfile: profile, projectWithSpaces: true,
       cityBuildings: state.city.buildings.length, executedProject: false, title: await page.title() };
     fs.writeFileSync(path.join(source, 'qa-launcher-report.json'), JSON.stringify(report, null, 2));

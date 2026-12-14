@@ -8,3 +8,4 @@ public class FabricaDeGatos
         return new Gato(numero);
     }
 }
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE

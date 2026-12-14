@@ -9,3 +9,4 @@ public class PaymentGateway
         Console.WriteLine($"  ✓ Pagamento #{orderId} autorizado");
     }
 }
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE

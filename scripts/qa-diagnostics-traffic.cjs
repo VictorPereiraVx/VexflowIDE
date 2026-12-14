@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 const {_electron:electron}=require('@playwright/test'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
 const source=path.resolve(__dirname,'..'),base='D:/VexflowIDE',profile=base+'/qa-diagnostics-traffic-'+Date.now(),fixture=profile+'/Cidade';
 fs.mkdirSync(profile+'/User',{recursive:true});fs.mkdirSync(fixture);for(const dir of ['A','B'])fs.mkdirSync(fixture+'/'+dir);

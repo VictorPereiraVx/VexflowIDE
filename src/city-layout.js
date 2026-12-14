@@ -1,3 +1,4 @@
+// Vexflow IDE | Copyright (c) 2026 Victor Pereira (@VictorPereiraVx) | https://github.com/VictorPereiraVx/VexflowIDE
 import {groupCompanions} from './complex-layout.js';
 import {buildingProfile,semanticDimensions} from './building-profile.js';
 export const BLOCK=26;
