@@ -1,0 +1,42 @@
+{
+  "types": {
+    "csharp": {"label":"Código C#","category":"code","language":"csharp"},
+    "project": {"label":"Projeto .NET","category":"project","language":"xml"},
+    "solution": {"label":"Solução .NET","category":"solution","language":"plaintext"},
+    "solution-xml": {"label":"Solução .NET XML","category":"solution","language":"xml"},
+    "build": {"label":"Configuração de build","category":"build","language":"xml"},
+    "json": {"label":"Configuração JSON","category":"configuration","language":"json"},
+    "jsonc": {"label":"Configuração JSON com comentários","category":"configuration","language":"jsonc"},
+    "xml": {"label":"Documento XML","category":"configuration","language":"xml"},
+    "config": {"label":"Configuração .NET","category":"configuration","language":"xml"},
+    "settings": {"label":"Configurações da aplicação","category":"configuration","language":"xml"},
+    "editorconfig": {"label":"Regras do editor","category":"configuration","language":"ini"},
+    "resource-xml": {"label":"Recursos localizados","category":"resource","language":"xml"},
+    "resource-binary": {"label":"Recursos binários","category":"resource","language":"plaintext","binary":true},
+    "library": {"label":"Biblioteca binária","category":"dependency","language":"plaintext","binary":true},
+    "xaml": {"label":"Interface XAML","category":"ui","language":"xml"},
+    "razor": {"label":"Componente Razor","category":"ui","language":"razor"},
+    "cshtml": {"label":"Página Razor / MVC","category":"ui","language":"razor"},
+    "html": {"label":"Interface HTML","category":"ui","language":"html"},
+    "style": {"label":"Estilo da interface","category":"ui","language":"css"},
+    "script": {"label":"Script da interface","category":"ui","language":"javascript"},
+    "typescript": {"label":"Código TypeScript da interface","category":"ui","language":"typescript"},
+    "image": {"label":"Recurso de imagem","category":"resource","language":"plaintext","binary":true},
+    "svg": {"label":"Imagem vetorial SVG","category":"resource","language":"xml"},
+    "font": {"label":"Recurso de fonte","category":"resource","language":"plaintext","binary":true},
+    "media": {"label":"Recurso de mídia","category":"resource","language":"plaintext","binary":true},
+    "text": {"label":"Recurso de texto","category":"resource","language":"plaintext"},
+    "documentation": {"label":"Documentação","category":"documentation","language":"markdown"},
+    "declared": {"label":"Arquivo declarado no projeto","category":"resource","language":"plaintext"}
+  },
+  "extensions": {
+    ".cs":"csharp", ".csproj":"project", ".sln":"solution", ".slnx":"solution-xml",
+    ".props":"build", ".targets":"build", ".json":"json", ".jsonc":"jsonc", ".config":"config", ".xml":"xml", ".settings":"settings",
+    ".resx":"resource-xml", ".resw":"resource-xml", ".resources":"resource-binary", ".dll":"library", ".xaml":"xaml", ".axaml":"xaml", ".razor":"razor", ".cshtml":"cshtml",
+    ".html":"html", ".htm":"html", ".css":"style", ".scss":"style", ".sass":"style", ".less":"style", ".js":"script", ".mjs":"script", ".jsx":"script", ".ts":"typescript", ".tsx":"typescript",
+    ".png":"image", ".jpg":"image", ".jpeg":"image", ".gif":"image", ".bmp":"image", ".ico":"image", ".webp":"image", ".tif":"image", ".tiff":"image", ".cur":"image", ".svg":"svg",
+    ".ttf":"font", ".otf":"font", ".woff":"font", ".woff2":"font", ".wav":"media", ".mp3":"media", ".ogg":"media", ".mp4":"media", ".webm":"media",
+    ".txt":"text", ".csv":"text", ".md":"documentation", ".markdown":"documentation"
+  },
+  "names": {".editorconfig":"editorconfig", ".globalconfig":"editorconfig", "Dockerfile":"text", "LICENSE":"text", "NOTICE":"text", ".gitignore":"text"}
+}

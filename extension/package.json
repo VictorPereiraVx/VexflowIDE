@@ -1,0 +1,31 @@
+{
+  "name": "vexflow-core", "displayName": "Vexflow · Cidade do código", "publisher": "vexflow", "version": "0.1.0",
+  "description": "C# source city, live method execution, exception paths and timeline inside Vexflow IDE.",
+  "engines": { "vscode": "^1.100.0" }, "categories": ["Other", "Debuggers", "Programming Languages"],
+  "main": "./extension.cjs", "activationEvents": ["onStartupFinished"], "icon": "assets/icon.png",
+  "capabilities": {"untrustedWorkspaces":{"supported":"limited","description":"O mapa, o zoom e a edição funcionam no modo restrito. Avaliação de projetos, compilação e execução precisam de confiança.","restrictedConfigurations":["vexflow.enginePath"]}},
+  "contributes": {
+    "commands": [
+      {"command":"vexflow.openCity","title":"Vexflow: Abrir cidade do código","icon":"$(globe)"},
+      {"command":"vexflow.toggleConsole","title":"Vexflow: Abrir ou fechar console C#","icon":"$(terminal)"},
+      {"command":"vexflow.run","title":"Vexflow: Executar com fluxo ao vivo","icon":"$(play)"},
+      {"command":"vexflow.stop","title":"Vexflow: Parar execução","icon":"$(debug-stop)"},
+      {"command":"vexflow.refresh","title":"Vexflow: Atualizar mapa C#","icon":"$(refresh)"},
+      {"command":"vexflow.openProject","title":"Vexflow: Abrir projeto C#","icon":"$(folder-opened)"},
+      {"command":"vexflow.demo","title":"Vexflow: Abrir projeto de demonstração"},
+      {"command":"vexflow.demoGato","title":"Vexflow: Demonstração interativa GatoLive"}
+    ],
+    "keybindings": [{"command":"vexflow.toggleConsole","key":"ctrl+`","when":"vexflow.cityAvailable"}],
+    "menus": { "editor/title": [
+      {"command":"vexflow.run","when":"resourceLangId == csharp","group":"navigation@1"},
+      {"command":"vexflow.openCity","group":"navigation@2"}
+    ]},
+    "viewsContainers": {"activitybar":[{"id":"vexflow","title":"Vexflow","icon":"assets/mark.svg"}]},
+    "views": {"vexflow":[{"id":"vexflow.dashboard","name":"VEXFLOW","type":"webview"}]},
+    "themes": [{"label":"Vexflow Midnight","uiTheme":"vs-dark","path":"./theme.json"}],
+    "configuration": {"title":"Vexflow","properties":{
+      "vexflow.autoOpenCity":{"type":"boolean","default":true,"description":"Inicia com o mapa C# e o explorador de arquivos à esquerda. Clique em um arquivo para editar abaixo."},
+      "vexflow.enginePath":{"type":"string","default":"","description":"Local do Vexflow.Engine.dll, preenchido pelo aplicativo desktop."}
+    }}
+  }
+}

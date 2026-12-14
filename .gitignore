@@ -1,0 +1,23 @@
+# Git tracks the sources and licensed local assets, not the desktop runtime.
+/app
+/node_modules/
+/engine-publish/
+**/bin/
+**/obj/
+/extension/webview/city.js
+/Vexflow IDE.exe
+/*.vsix
+/*-asset.json
+/run-demo.jsonl
+/scan-demo.json
+/qa-*.png
+/qa-*.json
+*.log
+.env
+.env.*
+*.user
+*.suo
+.vs/
+__pycache__/
+/profile/
+/runs/

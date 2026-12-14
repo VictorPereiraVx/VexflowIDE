@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src __CSP__ data: blob:; connect-src __CSP__ blob:; style-src __CSP__ 'unsafe-inline'; script-src 'nonce-__NONCE__'; font-src __CSP__;">
+<link rel="stylesheet" href="__CSS__"><title>Vexflow</title></head><body>
+<main id="workspace">
+ <canvas id="scene" role="tabpanel" aria-labelledby="blocksTab" class="hidden" aria-label="Mapa interativo dos arquivos do projeto .NET"></canvas>
+ <canvas id="cityScene" data-assets="__ASSETS__" role="tabpanel" aria-labelledby="cityTab" aria-label="Cidade procedural 3D dos arquivos do projeto .NET"></canvas>
+ <nav class="hud" aria-label="Vexflow">
+  <div class="signature"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h6l5 14 5-14h6L16 29Z"/><path d="M11 4h10M13 9h6" class="flowmark"/></svg><span>vex<span class="wordflow">flow</span></span></div>
+  <button id="filesToggle" class="tool" data-command="files" title="Mostrar pastas e arquivos · Ctrl+B" aria-label="Mostrar explorador de arquivos"><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3Z"/><path d="M3 6V4h7l2 2h8v2"/></svg></button><button id="openProject" class="project-name" title="Abrir projeto C#"><span id="project">Abrir projeto</span><span>⌄</span></button><span id="browseMode" class="browse-mode hidden" title="Mapa e edição disponíveis. A execução precisa de confiança no projeto.">Explorar</span>
+ </nav>
+ <div class="tools" aria-label="Ferramentas do mapa">
+  <button id="run" class="run tool" title="Executar C# com fluxo · F5" aria-label="Executar C#"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></svg></button>
+  <button id="stop" class="stop tool hidden" title="Parar execução · Shift+F5" aria-label="Parar execução"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6Z"/></svg></button>
+  <span class="tool-separator"></span>
+  <button id="consoleToggle" class="tool labeled-tool" title="Abrir console · Ctrl+`" aria-label="Abrir console" aria-controls="drawer" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m5 7 5 5-5 5m8 0h6"/></svg><span>Console</span></button>
+  <div class="view-tabs" role="tablist" aria-label="Visualização"><button id="blocksTab" role="tab" aria-selected="false" aria-controls="scene" title="Mapa de pastas e arquivos">Mapa</button><button id="cityTab" role="tab" aria-selected="true" aria-controls="cityScene" class="active" title="Cidade procedural 3D">Cidade 3D</button></div>
+  <button id="fit" class="tool" title="Enquadrar o projeto · Home" aria-label="Enquadrar mapa"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M8 8h8v8H8"/></svg></button>
+  <button id="menuToggle" class="tool" title="Mais opções" aria-label="Mais opções"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+ </div>
+ <div id="menu" class="popover hidden">
+  <button data-command="openProject">Abrir projeto C# <small>＋</small></button>
+  <button id="trustOptions" data-command="trust" class="hidden">Permitir execução neste projeto</button>
+  <button id="searchToggle">Localizar arquivo <small>Ctrl+P</small></button>
+  <button data-command="files">Pastas e arquivos</button><button data-command="extensions">Extensões · Open VSX</button><hr>
+  <button id="drawerToggle">Abrir console <small>Ctrl+`</small></button><button data-command="refresh">Atualizar mapa</button><button data-command="export">Exportar mapa e histórico</button><hr>
+  <button data-command="demoGato">Demonstração · GatoLive</button><button data-command="demo">Demonstração · FlowCity</button><button data-command="settings">Configurações</button>
+ </div>
+ <section id="search" class="search hidden"><input id="searchInput" placeholder="Localizar arquivo…" aria-label="Localizar arquivo no mapa"><div id="searchResults"></div></section>
+ <div id="cityTools" class="city-tools"><select id="metricProfile" aria-label="Métrica dos prédios" title="Como o código faz os prédios crescerem"><option value="evolution">Evolução · linhas de código</option><option value="classic">CodeCity · métodos e atributos</option><option value="complexity">Complexidade · decisões</option></select><button id="dayNight" title="Alternar dia e noite" aria-label="Alternar dia e noite">☾</button><button id="overhead" title="Vista de cima" aria-label="Vista de cima">⊞</button><span class="city-hint">Arraste para orbitar · botão direito para mover · roda para zoom</span></div>
+ <div class="zoom-tools"><button id="zoomOut" title="Diminuir zoom" aria-label="Diminuir zoom">−</button><button id="zoomIn" title="Aumentar zoom" aria-label="Aumentar zoom">＋</button></div>
+ <div id="activity" class="activity hidden"><i></i><span id="activityText"></span></div><button id="errorPeek" class="error-peek hidden"></button>
+ <div id="loading" class="hidden"><i class="spinner"></i><span id="loadingText">Lendo os arquivos…</span></div>
+ <section id="empty" class="hidden"><svg viewBox="0 0 100 80"><path d="M4 4h43v31H4zm53 0h39v53H57zM4 45h43v31H4zm53 22h39v9H57z"/></svg><h1>Seu código tem um lugar.</h1><p>Abra um projeto .NET para explorar seu mapa.</p><button id="emptyOpen">Abrir projeto</button><button id="demo">Experimentar GatoLive</button></section>
+ <div id="tooltip" class="tooltip hidden"></div>
+ <aside id="structure" class="structure hidden" aria-label="Estrutura e relações do arquivo"></aside>
+ <div id="editorBar" class="editor-bar hidden"><span class="editor-dot"></span><span id="editorName"></span><span id="dirtyMark"></span><button id="inspectFile" title="Papéis, arquivos associados e dependências">Estrutura</button><button id="saveCode" title="Salvar arquivo · Ctrl+S">Salvar</button><button id="closeCode" title="Fechar edição e voltar ao mapa" aria-label="Fechar editor">×</button></div>
+ <aside id="drawer" class="drawer hidden" aria-label="Console C#">
+  <div class="drawer-title"><span>Console C#</span><div><button id="traceToggle" title="Mostrar histórico e caminho de execução">Histórico</button><button id="output" title="Abrir saída completa">↗</button><button id="closeDrawer" aria-label="Fechar console">×</button></div></div>
+  <div class="console-columns"><section class="console-main">
+   <div id="runNotice" class="run-notice hidden" role="status"></div><pre id="consolePreview" role="log" aria-label="Saída do programa"></pre>
+   <div id="demoActions" class="hidden"><button data-input="novo">Criar gato</button><button data-input="miar">Miar</button><button data-input="erro">Gerar erro</button><button data-input="sair">Sair</button></div>
+   <div class="console-input"><span>›</span><input id="stdin" placeholder="Digite uma entrada para o programa e pressione Enter" aria-label="Entrada do programa" disabled><button id="sendInput" title="Enviar entrada" disabled>↵</button></div>
+  </section><section id="tracePanel" class="trace-panel hidden">
+   <div id="errorDetail" class="hidden"><b id="errorTitle"></b><p id="errorMessage"></p></div><div id="flowPath"></div>
+   <div class="timeline"><button id="replay" title="Reproduzir eventos">▷</button><input id="scrubber" type="range" min="0" max="0" value="0" aria-label="Histórico"><button id="liveButton">Ao vivo</button></div><div id="eventList"></div>
+  </section></div>
+ </aside>
+</main><script nonce="__NONCE__" src="__SCRIPT__"></script></body></html>

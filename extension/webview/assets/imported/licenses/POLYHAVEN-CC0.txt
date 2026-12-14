@@ -1,0 +1,11 @@
+Poly Haven surface materials
+License: CC0 1.0 Universal / Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Official license statement: https://polyhaven.com/license
+Sources and individual authors: ../manifest.json and ASSET-SOURCES.md.
+
+Redistributed original 1K image maps: asphalt_02, brick_wall_001,
+plastered_wall, concrete_wall_007, brick_pavement, aerial_grass_rock.
+Channels: diffuse color, roughness, displacement/height, OpenGL normal.
+Downloaded from the official dl.polyhaven.org asset endpoints on 2026-09-19.

@@ -1,0 +1,28 @@
+{
+ "name":"Vexflow Midnight","type":"dark",
+ "colors":{
+  "focusBorder":"#e6ba78","foreground":"#d8ded3","descriptionForeground":"#8a9987",
+  "editor.background":"#131a16","editor.foreground":"#d4ddce","editorLineNumber.foreground":"#52644f","editorLineNumber.activeForeground":"#d4ba8c",
+  "editorCursor.foreground":"#e6ba78","editor.selectionBackground":"#71845847","editor.lineHighlightBackground":"#1d281e",
+  "editorGroupHeader.tabsBackground":"#11151f","tab.activeBackground":"#10141d","tab.inactiveBackground":"#151a25","tab.activeBorderTop":"#a697ff","tab.border":"#202737",
+  "editorGroup.border":"#3a4532","sideBar.background":"#171f19","sideBar.foreground":"#b4c1a9","sideBar.border":"#35402e",
+  "sideBarSectionHeader.background":"#1d281e","sideBarSectionHeader.foreground":"#93a186",
+  "activityBar.background":"#0c1018","activityBar.foreground":"#b8a5ff","activityBar.inactiveForeground":"#65748e","activityBar.activeBorder":"#ac95ff",
+  "titleBar.activeBackground":"#101413","titleBar.activeForeground":"#cdd7c3","titleBar.inactiveBackground":"#131a16",
+  "statusBar.background":"#19182d","statusBar.foreground":"#afa4d5","statusBar.debuggingBackground":"#19423d","statusBar.noFolderBackground":"#19182d",
+  "panel.background":"#0f141e","panel.border":"#252e40","panelTitle.activeForeground":"#b3a1ff","panelTitle.activeBorder":"#a697ff",
+  "list.activeSelectionBackground":"#3a472e","list.hoverBackground":"#283323","list.focusBackground":"#35412a",
+  "button.background":"#b5935f","button.foreground":"#121811","button.hoverBackground":"#e6ba78","button.secondaryBackground":"#34432b",
+  "input.background":"#202d20","input.border":"#45563a","input.foreground":"#d5dfca",
+  "badge.background":"#a78c5a","progressBar.background":"#e6ba78","terminal.background":"#131a16","terminal.foreground":"#c3d2b8",
+  "breadcrumb.background":"#10141d","breadcrumb.foreground":"#7a88a2","notificationCenterHeader.background":"#20283a"
+ },
+ "tokenColors":[
+  {"scope":["comment"],"settings":{"foreground":"#6d8569","fontStyle":"italic"}},
+  {"scope":["keyword","storage.type","storage.modifier"],"settings":{"foreground":"#e6ba78"}},
+  {"scope":["string"],"settings":{"foreground":"#a8c79b"}},
+  {"scope":["entity.name.function"],"settings":{"foreground":"#c9d4ad"}},
+  {"scope":["entity.name.type","support.type"],"settings":{"foreground":"#99bbc2"}},
+  {"scope":["constant.numeric"],"settings":{"foreground":"#d8ad8c"}}
+ ]
+}
